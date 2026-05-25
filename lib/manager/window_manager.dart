@@ -56,6 +56,13 @@ class _WindowContainerState extends ConsumerState<WindowManager>
   }
 
   @override
+  void onWindowBlur() {
+    super.onWindowBlur();
+    commonPrint.log('blur');
+    render?.pause();
+  }
+
+  @override
   Future<void> onShouldTerminate() async {
     await appController.handleExit();
     super.onShouldTerminate();
